@@ -106,7 +106,7 @@ export default function About() {
                 Saiful Khan
               </Typography>
               <Typography variant="body1" sx={{ color: 'text.secondary', mb: 2 }}>
-                B.E., M.S., D.Phil. (Oxford)
+                B.E., M.S., D.Phil. (Oxon)
               </Typography>
               <SocialLinks />
             </Box>
