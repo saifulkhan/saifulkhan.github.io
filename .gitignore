@@ -41,3 +41,7 @@ yarn-error.log*
 next-env.d.ts
 
 /temp/
+
+# personal files kept locally, not published
+/LinkedIn - Profile.pdf
+/20261120 - Oxford - VIS4ML4HD Workshop - Software Infrastructure.pptx

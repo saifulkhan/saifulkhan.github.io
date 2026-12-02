@@ -11,7 +11,7 @@ const ArxivIcon = (props: SvgIconProps) => (
       fontSize="13"
       fontWeight="bold"
       fill="#fff"
-      fontFamily="'Source Sans 3', sans-serif"
+      fontFamily="'Inter', sans-serif"
     >
       arXiv
     </text>

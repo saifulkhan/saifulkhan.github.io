@@ -17,7 +17,7 @@ export type SoftwareEntry = {
 const softwareList: SoftwareEntry[] = [
   {
     name: 'Meta-StoryBoard (MSB)',
-    image: '/msb.png',
+    image: '/software/msb.png',
     imageLink: 'https://saifulkhan.github.io/meta-storyboard-examples/',
     description: [
       {
@@ -40,13 +40,13 @@ const softwareList: SoftwareEntry[] = [
         url: 'https://saifulkhan.github.io/meta-storyboard-examples/',
         label: 'Live examples',
       },
-      { type: 'video', url: '/msb.mp4', label: 'Demo video' },
+      { type: 'video', url: '/software/msb.mp4', label: 'Demo video' },
     ],
     funding: ['EPSRC', 'University of Oxford', 'STFC'],
   },
   {
     name: 'Propagation',
-    image: '/propagation.mp4',
+    image: '/software/propagation.mp4',
     description: [
       {
         type: 'main',
@@ -66,7 +66,7 @@ const softwareList: SoftwareEntry[] = [
   },
   {
     name: 'Rapid Assistance in Modelling the Pandemic Visualization (RAMPVIS)',
-    image: '/rampvis.png',
+    image: '/software/rampvis.png',
     description: [
       {
         type: 'main',
@@ -98,7 +98,7 @@ const softwareList: SoftwareEntry[] = [
   },
   {
     name: 'Visual Bulletin Analytics System (VBAS)',
-    image: '/vbas.png',
+    image: '/software/vbas.png',
     description: [
       {
         type: 'main',
@@ -117,7 +117,7 @@ const softwareList: SoftwareEntry[] = [
   },
   {
     name: 'Visualization Assisted Enterprise Search Engine',
-    image: '/ese.png',
+    image: '/software/ese.png',
     description: [
       {
         type: 'main',

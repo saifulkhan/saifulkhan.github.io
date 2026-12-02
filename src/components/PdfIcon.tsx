@@ -8,7 +8,7 @@ const PdfIcon = (props: SvgIconProps) => (
       x="10"
       y="15"
       textAnchor="middle"
-      fontFamily="'Source Sans 3', sans-serif"
+      fontFamily="'Inter', sans-serif"
       fontWeight="bold"
       fontSize="9"
       fill="#fff"

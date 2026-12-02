@@ -115,7 +115,7 @@ export const publicationsList: Publication[] = [
     year: 2026,
     tags: ['Visualization', 'Machine Learning'],
     note: 'Presented at Oxford',
-    links: [{ type: 'pdf', url: '/VIS_PINN_PDE_CCP_2026.pdf' }],
+    links: [{ type: 'pdf', url: '/papers/VIS_PINN_PDE_CCP_2026.pdf' }],
   },
   {
     title: 'From Visual Multiplexing to Zebra Maps',
@@ -125,8 +125,8 @@ export const publicationsList: Publication[] = [
     tags: ['Visualization', 'Machine Learning'],
     note: 'Poster, presented in Paris',
     links: [
-      { type: 'pdf', url: '/multiplex-poster-summary-vis-2026.pdf', label: 'Summary (PDF)' },
-      { type: 'pdf', url: '/multiplex-poster-vis-2026.pdf', label: 'Poster (PDF)' },
+      { type: 'pdf', url: '/papers/multiplex-poster-summary-vis-2026.pdf', label: 'Summary (PDF)' },
+      { type: 'pdf', url: '/papers/multiplex-poster-vis-2026.pdf', label: 'Poster (PDF)' },
     ],
   },
 

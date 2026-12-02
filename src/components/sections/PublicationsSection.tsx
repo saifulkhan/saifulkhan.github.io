@@ -8,6 +8,7 @@ import { publicationAnchor, publicationsList } from '../../data/publications';
 import type { Publication, PublicationLinkType } from '../../data/publications';
 import TagFilter from '../TagFilter';
 import PageHeader from '../PageHeader';
+import SubHeading from '../SubHeading';
 import ArxivIcon from '../ArxivIcon';
 import DoiIcon from '../DoiIcon';
 import NpmIcon from '../NpmIcon';
@@ -199,20 +200,7 @@ const PublicationsSection = () => {
           {groups.map((group) => (
             <Box key={group.label}>
               {/* Group label (year or "Preprints") above the full-width list */}
-              <Typography
-                variant="subtitle1"
-                component="h3"
-                sx={{
-                  color: 'text.secondary',
-                  fontWeight: 700,
-                  borderBottom: 1,
-                  borderColor: 'divider',
-                  pb: 0.5,
-                  mb: 1.5,
-                }}
-              >
-                {group.label}
-              </Typography>
+              <SubHeading>{group.label}</SubHeading>
 
               <Stack component="ul" spacing={1.25} sx={{ listStyle: 'none', m: 0, p: 0 }}>
                 {group.items.map((pub) => (

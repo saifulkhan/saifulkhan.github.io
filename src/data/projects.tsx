@@ -20,6 +20,9 @@ export interface NewsItem {
   fallback: string; // local copy under /public, used when the remote is broken
 }
 
+// page anchor for a project with an id, so other sections can link to it, e.g. '#project-mlinfra'
+export const projectAnchor = (id: string) => `project-${id}`;
+
 const projectsList: ProjectEntry[] = [
   {
     id: 'urbanair',
@@ -77,7 +80,7 @@ const projectsList: ProjectEntry[] = [
       {
         title: 'DAFNI case study: UrbanAIR',
         url: 'https://www.dafni.ac.uk/wp-content/uploads/2026/11/DAFNI_Case_Studies_Saiful_Khan_UrbanAIR.pdf',
-        fallback: '/DAFNI_Case_Studies_Saiful_Khan_UrbanAIR.pdf',
+        fallback: '/case-studies/DAFNI_Case_Studies_Saiful_Khan_UrbanAIR.pdf',
       },
     ],
   },
@@ -162,7 +165,7 @@ const projectsList: ProjectEntry[] = [
       {
         title: 'DAFNI case study: Data Bridge',
         url: 'https://www.dafni.ac.uk/wp-content/uploads/2026/09/Data_Bridge_Case_Studies_Saiful_Khan.pdf',
-        fallback: '/Data_Bridge_Case_Studies_Saiful_Khan.pdf',
+        fallback: '/case-studies/Data_Bridge_Case_Studies_Saiful_Khan.pdf',
       },
     ],
   },

@@ -32,6 +32,7 @@ const navItems = [
   { name: 'Software', id: 'software' },
   { name: 'Projects', id: 'projects' },
   { name: 'Publications', id: 'publications' },
+  { name: 'News', id: 'news' },
 ];
 
 const NavBar: React.FC<NavBarProps> = ({ darkMode, onToggleTheme }) => {

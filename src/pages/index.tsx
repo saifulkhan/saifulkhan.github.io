@@ -3,10 +3,13 @@ import Head from 'next/head';
 import Seo, { SITE_URL } from '../components/Seo';
 import { Box, Container, Typography, Avatar, Link as MuiLink } from '@mui/material';
 import SocialLinks from '../components/SocialLinks';
+import LatestNews from '../components/LatestNews';
 import InfrastructureSection from '../components/sections/InfrastructureSection';
 import SoftwareSection from '../components/sections/SoftwareSection';
 import ProjectsSection from '../components/sections/ProjectsSection';
 import PublicationsSection from '../components/sections/PublicationsSection';
+import NewsSection from '../components/sections/NewsSection';
+import SubHeading from '../components/SubHeading';
 import { useSectionViewTracking } from '@/lib/analytics';
 
 const researchInterests = [
@@ -26,14 +29,7 @@ const professionalService: React.ReactNode[] = [
 
 const AboutList = ({ title, items }: { title: string; items: React.ReactNode[] }) => (
   <Box>
-    {/* underlined heading so both columns start on the same rule */}
-    <Typography
-      variant="subtitle1"
-      component="h2"
-      sx={{ fontWeight: 600, pb: 0.75, mb: 1.5, borderBottom: 1, borderColor: 'divider' }}
-    >
-      {title}
-    </Typography>
+    <SubHeading component="h2">{title}</SubHeading>
     <Box component="ul" sx={{ m: 0, pl: 2.5 }}>
       {items.map((item, i) => (
         <Typography key={i} component="li" variant="body2" sx={{ mb: 0.5 }}>
@@ -105,7 +101,7 @@ export default function About() {
               >
                 Senior Scientist · UK Research and Innovation (UKRI)
               </Typography>
-              <Typography variant="h3" component="h1" sx={{ mb: 1 }}>
+              <Typography variant="h3" component="h1" sx={{ fontSize: { xs: 28, md: 32 }, mb: 0.75 }}>
                 Saiful Khan
               </Typography>
               <Typography variant="body1" sx={{ color: 'text.secondary', mb: 2 }}>
@@ -129,21 +125,24 @@ export default function About() {
 
           {/* Bio */}
           <Box sx={{ mb: { xs: 5, md: 6 } }}>
+            {/* what I do */}
             <Typography variant="body1" sx={{ mb: 2 }}>
-              I am a Senior Scientist at the Rutherford Appleton Laboratory (RAL), part of the Science and Technology
-              Facilities Council (STFC) within UK Research and Innovation (UKRI). I design and build software
-              infrastructure that supports numerical modelling, digital twins, and machine learning. While scientists
-              and engineers rely on national data and compute facilities, they also need software services on top of
-              them - to find and combine data, analyse and visualise it, and develop trustworthy models. My vision is a
-              shared, unified infrastructure of such services that scales across projects and research domains.
-              Alongside hands-on architecture, I lead and co-lead multi-institutional research projects and grant
-              proposals, building services spanning data virtualisation, semantic search, model observability, digital
-              twins as a service, and interactive visualisation.
+              I architect, design, and build data-driven software infrastructure that supports complex, end-to-end
+              scientific workflows - from data virtualisation and AI/ML to digital-twin pipelines and interactive visual
+              analytics.
             </Typography>
+            {/* vision and current work */}
             <Typography variant="body1" sx={{ mb: 2 }}>
-              I began my career in industry, developing enterprise database services at Oracle and real-time industrial
-              automation systems at ABB, before moving into academic research at the University of Oxford, where I
-              completed my D.Phil. and postdoctoral research with Professor{' '}
+              Scientists and engineers rely on national data and compute facilities, but they also need software
+              services on top of them - to find and combine data, analyse and visualise it, and develop trustworthy
+              models. My vision is a shared, unified infrastructure of such services that scales across projects and
+              research domains. Alongside hands-on architecture, I lead and co-lead multi-institutional research
+              projects and grant proposals, building services spanning data virtualisation, semantic search, model
+              observability, digital twins as a service, and interactive visualisation.
+            </Typography>
+            {/* background: D.Phil., postdoc, industry */}
+            <Typography variant="body1" sx={{ mb: 2 }}>
+              I completed my D.Phil. and postdoctoral research at the University of Oxford with Professor{' '}
               {/* body-text colour with a faint underline so it still reads as a link */}
               <MuiLink
                 href="https://eng.ox.ac.uk/people/min-chen"
@@ -154,9 +153,11 @@ export default function About() {
               >
                 Min Chen
               </MuiLink>
-              . Since then, I have contributed to the design and delivery of production software systems across
-              enterprise search, seismology, radio astronomy, global health emergencies, nuclear fusion, urban
-              environments, and scientific machine learning for PDEs - many of which remain in active real-world use.
+              . Before that, I worked in industry, developing enterprise database services at Oracle and real-time
+              industrial automation systems at ABB. Across these roles, I have contributed to the design and delivery of
+              production software systems in enterprise search, seismology, radio astronomy, global health emergencies,
+              nuclear fusion, urban environments, and scientific machine learning for PDEs - many of which remain in
+              active real-world use.
             </Typography>
           </Box>
 
@@ -176,6 +177,11 @@ export default function About() {
             </Box>
             <AboutList title="Major Professional Service" items={professionalService} />
           </Box>
+
+          {/* newest few news items; the full list is in the News & Events section */}
+          <Box sx={{ mt: { xs: 4, md: 5 } }}>
+            <LatestNews />
+          </Box>
         </Container>
       </Box>
 
@@ -183,6 +189,7 @@ export default function About() {
       <SoftwareSection />
       <ProjectsSection />
       <PublicationsSection />
+      <NewsSection />
     </>
   );
 }

@@ -1,9 +1,10 @@
 import React from 'react';
-import { Box, Container, Typography, Stack, Divider, Chip } from '@mui/material';
+import { Box, Container, Typography, Stack, Chip } from '@mui/material';
 import TagFilter from '../TagFilter';
 import PageHeader from '../PageHeader';
+import SubHeading from '../SubHeading';
 import PdfLink from '../PdfLink';
-import projectsList, { type ProjectEntry } from '../../data/projects';
+import projectsList, { projectAnchor, type ProjectEntry } from '../../data/projects';
 
 // one labelled metadata field, e.g. "ROLE  Technical Lead"
 const MetaItem = ({ label, value }: { label: string; value: React.ReactNode }) => (
@@ -34,7 +35,13 @@ const ProjectItem = ({ proj, number }: { proj: ProjectEntry; number: number }) =
   const [funder, ...amount] = proj.funding;
   return (
     // number hangs in its own column so the description and metadata line up under the title
-    <Box component="li" data-analytics-item={proj.title} sx={{ display: 'flex', gap: 1.5 }}>
+    <Box
+      component="li"
+      id={proj.id ? projectAnchor(proj.id) : undefined}
+      data-analytics-item={proj.title}
+      // a linked project lands a third of the way down the screen, clear of the sticky header
+      sx={{ display: 'flex', gap: 1.5, scrollMarginTop: '30vh' }}
+    >
       <Typography
         variant="subtitle1"
         sx={{
@@ -92,15 +99,9 @@ const ProjectItem = ({ proj, number }: { proj: ProjectEntry; number: number }) =
 };
 
 const SectionHeading = ({ label, count }: { label: string; count: number }) => (
-  <>
-    <Box sx={{ display: 'flex', alignItems: 'baseline', gap: 1, mb: 1 }}>
-      <Typography variant="h6">{label}</Typography>
-      <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-        {count}
-      </Typography>
-    </Box>
-    <Divider sx={{ mb: 3 }} />
-  </>
+  <Box sx={{ mb: 3 }}>
+    <SubHeading count={count}>{label}</SubHeading>
+  </Box>
 );
 
 const ProjectsSection = () => {
