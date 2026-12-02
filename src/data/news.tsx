@@ -54,10 +54,11 @@ export const newsList: NewsItem[] = [
         <p>
           <Ext href="https://www.linkedin.com/in/afrah-farea-a79495224/">Dr. Afrah Farea</Ext> presented the state of
           the art in ML for PDEs; <Ext href="https://pdritsos.com/">Dr. Panagiotis (Panos) D. Ritsos</Ext> spoke on
-          adding advanced visualisation to infrastructure-based services; and Prof Hamish Carr discussed comparing
-          experimental data with numerical and ML modelling results. I presented our work on software infrastructure for
-          numerical modelling and ML, drawing on experience supporting epidemiological modelling and how those lessons
-          carry over to ML.
+          adding advanced visualisation to infrastructure-based services; and{' '}
+          <Ext href="https://vcg.leeds.ac.uk/profiles/carr/">Prof Hamish Carr</Ext> discussed comparing experimental
+          data with numerical and ML modelling results. I presented our work on software infrastructure for numerical
+          modelling and ML, drawing on experience supporting epidemiological modelling and how those lessons carry over
+          to ML.
         </p>
         <p>
           Participants came from STFC Scientific Computing, the UK Atomic Energy Authority, the University of Oxford
