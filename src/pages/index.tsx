@@ -25,6 +25,7 @@ const professionalService: React.ReactNode[] = [
   'International Programme Committee, Eurographics Conference on Visualization (EuroVis), 2027',
   'International Programme Committee, Services Computing Conference (SCC), 2026',
   'Guest Editor, Reliable Scientific Machine Learning for PDE Solution and Discovery, Frontiers in Applied Mathematics and Statistics',
+  'Panel Member, Access to High Performance Computing Facilities (UKRI call), Autumn 2024',
 ];
 
 const AboutList = ({ title, items }: { title: string; items: React.ReactNode[] }) => (

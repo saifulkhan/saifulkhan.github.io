@@ -17,9 +17,10 @@ export interface NewsItem {
   details?: React.ReactNode;
 }
 
-// A paper title, in italics, linking to its entry in the Publications list on this page
+// A paper title, semibold like in the Publications list, linking to its entry there.
+// Venues are written in <i>, also matching Publications.
 const Paper = ({ title }: { title: string }) => (
-  <MuiLink href={`#${publicationAnchor(title)}`} color="inherit" underline="hover" sx={{ fontStyle: 'italic' }}>
+  <MuiLink href={`#${publicationAnchor(title)}`} color="inherit" underline="hover" sx={{ fontWeight: 600 }}>
     {title}
   </MuiLink>
 );
@@ -77,7 +78,7 @@ export const newsList: NewsItem[] = [
     text: (
       <>
         Poster <Paper title="From Visual Multiplexing to Zebra Maps" /> (Y. Xing, A. Farea, S. Khan, and M. Chen)
-        presented at <strong>IEEE VIS 2026</strong> in Paris.
+        presented at <i>IEEE VIS 2026</i> in Paris.
       </>
     ),
     details: (
@@ -97,7 +98,7 @@ export const newsList: NewsItem[] = [
     date: '2026',
     text: (
       <>
-        Joined the International Programme Committees of <strong>EuroVis 2027</strong> and <strong>SCC 2026</strong>.
+        Joined the International Programme Committees of <i>EuroVis 2027</i> and <i>SCC 2026</i>.
       </>
     ),
   },
@@ -106,7 +107,7 @@ export const newsList: NewsItem[] = [
     text: (
       <>
         <Paper title="Meta-Storyboard Using Feature-Action Patterns: Concept, Techniques, and Case Studies" /> published
-        in <strong>Computer Graphics Forum</strong> (<Ext href="https://doi.org/10.1111/cgf.70652">DOI</Ext>).
+        in <i>Computer Graphics Forum</i> (<Ext href="https://doi.org/10.1111/cgf.70652">DOI</Ext>).
       </>
     ),
   },
@@ -115,7 +116,7 @@ export const newsList: NewsItem[] = [
     text: (
       <>
         <Paper title="Visualization Support for Training PINNs as PDE Solvers" /> presented at the{' '}
-        <strong>1st Engineering CCP Conference</strong> in Oxford.
+        <i>1st Engineering CCP Conference</i> in Oxford.
       </>
     ),
   },
@@ -123,7 +124,7 @@ export const newsList: NewsItem[] = [
     date: 'Oct 2025',
     text: (
       <>
-        Paper accepted at <strong>HiPC 2025</strong>, Hyderabad:{' '}
+        Paper accepted at <i>HiPC 2025</i>, Hyderabad:{' '}
         <Paper title="Multi-Objective Loss Balancing in Physics-Informed Neural Networks for Fluid Flow Applications" />
         .
       </>
@@ -133,7 +134,7 @@ export const newsList: NewsItem[] = [
     date: 'Sep 2025',
     text: (
       <>
-        <Paper title="Data Virtualization for Machine Learning" /> presented at <strong>SCC 2025</strong> in Hong Kong.
+        <Paper title="Data Virtualization for Machine Learning" /> presented at <i>SCC 2025</i> in Hong Kong.
       </>
     ),
   },
