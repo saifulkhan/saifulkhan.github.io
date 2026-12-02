@@ -257,6 +257,13 @@ const ProjectCard = ({ project, onShow }: { project: MapProject; onShow?: () => 
   );
 };
 
+// A level's complexity after its label, e.g. "O(n)": lighter than the label
+const Complexity = ({ value }: { value: string }) => (
+  <Box component="span" sx={{ fontWeight: 400, opacity: 0.8 }}>
+    {value}
+  </Box>
+);
+
 // Details of a selected item: what it is, its papers and its projects. A domain or facility has little text of its
 // own, so its projects are shown in full; a service has its own description and papers, so short cards will do.
 const ItemDetails = ({ item, onShowProject }: { item: MapItem; onShowProject: (id: string) => void }) => {
@@ -271,6 +278,12 @@ const ItemDetails = ({ item, onShowProject }: { item: MapItem; onShowProject: (i
       <Typography sx={SMALL_CAPS}>{tag}</Typography>
       <Typography component="h3" sx={{ fontSize: 18, fontWeight: 700, lineHeight: 1.35 }}>
         {item.label}
+        {item.complexity && (
+          <>
+            {' '}
+            <Complexity value={item.complexity} />
+          </>
+        )}
       </Typography>
       {item.about && (
         <Typography variant="body1" sx={{ mt: 0.75, maxWidth: 820, textWrap: 'pretty' }}>
@@ -422,8 +435,18 @@ const ExpertiseMap = () => {
             '&.Mui-focusVisible': { outline: `2px solid ${t.ring}`, outlineOffset: 2 },
           }}
         >
-          <Box component="span" sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5 }}>
+          <Box
+            component="span"
+            // a label with a complexity stays on one line, e.g. "Model-developmental O(kⁿ)"
+            sx={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 0.5,
+              whiteSpace: item.complexity ? 'nowrap' : undefined,
+            }}
+          >
             {item.label}
+            {item.complexity && <Complexity value={item.complexity} />}
             {item.software && <CodeIcon titleAccess="Open-source code" sx={{ fontSize: 14, opacity: 0.75 }} />}
           </Box>
           {note && (
@@ -642,7 +665,8 @@ const ExpertiseMap = () => {
               gridTemplateColumns: {
                 xs: 'minmax(0, 1fr)',
                 sm: 'repeat(2, minmax(0, 1fr))',
-                md: 'repeat(5, minmax(0, 1fr))',
+                // at least as wide as their content, so a one-line label such as "Model-developmental O(kⁿ)" fits
+                md: 'repeat(5, minmax(min-content, 1fr))',
               },
               gap: 1.25,
             }}

@@ -24,6 +24,7 @@ export interface MapItem {
   id: string;
   label: string;
   note?: string; // second line, e.g. "storage & compute"
+  complexity?: string; // shown after the label, e.g. "O(n)" for a level of visualization
   projects?: string[]; // ids of the projects that delivered it; omitted = roadmap
   software?: boolean; // openly available code
   about?: string; // what it is and what was done, shown when the item is selected
@@ -379,12 +380,14 @@ export const services: ServiceGroup[] = [
     id: 'visualization',
     label: 'Visualization',
     color: '#8A3B9E',
-    // the four levels of visualization (Chen et al., Epidemics 2022), from one chart to an exponential space of options
+    // the four levels of visualization (Chen et al., Epidemics 2022), from one chart to an exponential space of options;
+    // each level's complexity, O(1), O(n), O(n²) and O(kⁿ), is shown after its label
     itemsLabel: 'Four levels',
     items: [
       {
         id: 's-dissem',
         label: 'Disseminative',
+        complexity: 'O(1)',
         projects: ['rampvis', 'mlinfra'],
         about:
           'Informing others, such as policy makers and the public, when the message is already known: often a single chart will do. RAMPVIS and the ML Infrastructure used Meta-StoryBoard to turn COVID-19 data and the progress of ML workflows into stories.',
@@ -393,6 +396,7 @@ export const services: ServiceGroup[] = [
       {
         id: 's-observ',
         label: 'Observational',
+        complexity: 'O(n)',
         projects: ['rampvis', 'mlinfra', 'fairmast', 'urbanair', 'ska', 'vbas', 'ese'],
         about:
           'Routinely viewing many data streams, one after another, so the effort grows with the number of streams. Examples: dashboards of daily COVID-19 data and modelling results with uncertainty, data from MAST fusion experiments in FAIR-MAST, a green potential map around Antwerp in UrbanAIR, live SKA telescope data, seismic events under review in VBAS, enterprise search results, and the data and outputs of ML models.',
@@ -401,6 +405,7 @@ export const services: ServiceGroup[] = [
       {
         id: 's-analyt',
         label: 'Analytical',
+        complexity: 'O(n²)',
         // not UrbanAIR (no analytical visualization there yet) and not SKA (observational only); both per the user,
         // 2026-11-23
         projects: ['rampvis', 'mlinfra', 'vbas', 'ese'],
@@ -411,6 +416,7 @@ export const services: ServiceGroup[] = [
       {
         id: 's-modeldev',
         label: 'Model-developmental',
+        complexity: 'O(kⁿ)',
         projects: ['rampvis', 'mlinfra', 'vbas'],
         about:
           "Helping modellers build and test their models: exploring parameters, ensembles, sensitivity and uncertainty, where the space of options grows exponentially. On RAMPVIS, other teams used the infrastructure to build such views for the SCRC's epidemiological models; for ML, multiplexed plots show how PDE models train.",
