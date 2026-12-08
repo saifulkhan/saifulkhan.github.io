@@ -9,6 +9,7 @@ export interface ProjectEntry {
   status: 'Ongoing' | 'Completed';
   role: string[];
   funding: string[];
+  year?: string; // the year the project started, e.g. '2023', shown with the role, organisation and funding
   tags: string[];
   news?: NewsItem[];
 }
@@ -112,36 +113,41 @@ const projectsList: ProjectEntry[] = [
       </>
     ),
     organisation: ['STFC', 'University of Oxford'],
-    status: 'Ongoing',
+    status: 'Completed',
     role: ['Co-PI'],
     funding: ['EPSRC', '£584k'],
+    year: '2023',
     tags: ['Visualization', 'Machine Learning', 'Large Language Model', 'Software Engineering'],
   },
-  // {
-  //   title:
-  //     'Bridging the Gap: Correlative Imaging Across Length Scales from Molecules to Organisms – From Bench to Bedside and Back Again',
-  //   description: (
-  //     <>
-  //       Understanding protein mechanisms in cancer progression requires integrating data across imaging scales and
-  //       modalities. This{' '}
-  //       <Link
-  //         href="https://gtr.ukri.org/projects?ref=ST%2FY004183%2F1"
-  //         target="_blank"
-  //         rel="noopener noreferrer"
-  //         sx={{ color: 'primary.main' }}
-  //       >
-  //         UKRI
-  //       </Link>
-  //       -funded project combines AI/ML with advanced imaging to analyze patient biobank samples, developing automated
-  //       workflows to accelerate discovery of mechanisms behind cancer progression and treatment resistance.
-  //     </>
-  //   ),
-  //   organisation: ['STFC'],
-  //   status: 'Ongoing',
-  //   role: ['Co-I'],
-  //   funding: ['UKRI', '£1.3m'],
-  //   tags: ['Machine Learning'],
-  // },
+  {
+    title:
+      'Bridging the Gap: Correlative Imaging Across Length Scales from Molecules to Organisms – From Bench to Bedside and Back Again',
+    description: (
+      <>
+        A UK–India initiative by UKRI (in the UK and India) and India&apos;s Department of Atomic Energy (DAE) brought
+        together researchers from both countries for a one-week workshop in Mumbai in 2023 to shape joint proposals.
+        Participants came from STFC&apos;s Central Laser Facility (CLF), the Tata Institute of Fundamental Research
+        (TIFR), Tata Memorial Hospital and other institutions; I represented STFC Scientific Computing. After the
+        workshop, I joined the joint proposal led by the CLF, which became this{' '}
+        <Link
+          href="https://ukresearchgrants.org/grant/ukri_st~2fy004183~2f1/"
+          target="_blank"
+          rel="noopener noreferrer"
+          sx={{ color: 'primary.main' }}
+        >
+          UKRI
+        </Link>
+        -funded project. It combines AI/ML with correlative fluorescence and electron imaging of patient biobank samples
+        to find the proteins behind cancer progression and treatment resistance.
+      </>
+    ),
+    organisation: ['STFC'],
+    status: 'Completed',
+    role: ['Co-I'],
+    funding: ['UKRI', '£1.3m'],
+    year: '2023',
+    tags: ['Machine Learning'],
+  },
   {
     title: 'DAFNI Data Bridge',
     description: (
@@ -194,6 +200,7 @@ const projectsList: ProjectEntry[] = [
     status: 'Completed',
     role: ['PI'],
     funding: ['UKAEA', '£64k'],
+    year: '2022',
     tags: ['Visualization', 'Machine Learning', 'Software Engineering'],
   },
   {

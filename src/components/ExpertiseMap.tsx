@@ -46,7 +46,7 @@ const namesOf = (ids: string[] = []) =>
   inOrder(ids)
     .map((p) => p.name)
     .join(', ');
-// each project's entry in the Projects list: its title, description, roles, organisations, funding, status and news
+// each project's entry in the Projects list: its title, description, roles, organisations, funding, year, status and news
 const entryById = new Map(projectsList.flatMap((p) => (p.id ? [[p.id, p] as const] : [])));
 
 // Where each item sits: its layer of the map, and a tag naming what it is, shown above its name in the details
@@ -197,6 +197,7 @@ const ProjectCard = ({ project, onShow }: { project: MapProject; onShow?: () => 
     entry.role.filter((r) => r.trim()).join(', '),
     entry.organisation.join(', '),
     funder && (amount.length ? `${funder} (${amount.join(', ')})` : funder),
+    entry.year,
   ];
   return (
     <Box

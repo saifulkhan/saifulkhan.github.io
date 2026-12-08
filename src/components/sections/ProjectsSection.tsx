@@ -79,6 +79,7 @@ const ProjectItem = ({ proj, number }: { proj: ProjectEntry; number: number }) =
           {roles.length > 0 && <MetaItem label="Role" value={roles.join(', ')} />}
           {proj.organisation.length > 0 && <MetaItem label="Organisation" value={proj.organisation.join(', ')} />}
           {funder && <MetaItem label="Funding" value={amount.length ? `${funder} (${amount.join(', ')})` : funder} />}
+          {proj.year && <MetaItem label="Year" value={proj.year} />}
           {proj.news && proj.news.length > 0 && (
             <MetaItem
               label="News"
